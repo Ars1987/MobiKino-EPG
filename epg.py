@@ -1,0 +1,196 @@
+"""Conservative XMLTV exporter. Uses only public, permitted EPG access."""
+import json
+import os
+import sys
+import time
+import tempfile
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent
+YEREVAN = ZoneInfo("Asia/Yerevan")
+BASE = "https://kcell.server-api.lfstrm.tv/epg/v2/schedules/"
+PILOT = ("000009742", "000008054", "000007625", "000000707", "000000160")
+# Public client parameters observed in the provided EPG requests.
+# No account credentials, cookies, personal device identifiers or proxies.
+PARAMS = {
+    "app.version": "3.9.13", "app.hash": "1ff0e3a4",
+    "app.buildDate": "1777986982000", "app.id": "sequoia",
+    "app.buildType": "portal", "app.whitelabel": "kcell",
+    "app.hostname": "", "app.env": "", "device.type": "pc",
+    "device.brand": "pc", "device.model": "none",
+}
+DELAY = 5.0
+MAX_SPREADS = 8
+
+class StopUpdate(Exception):
+    pass
+
+def dt(value):
+    value = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if value.tzinfo is None:
+        raise ValueError("Missing timezone in API date")
+    return value.astimezone(YEREVAN)
+
+def xmltime(value):
+    return value.astimezone(YEREVAN).strftime("%Y%m%d%H%M%S %z")
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+class Client:
+    def __init__(self):
+        self.opener = urllib.request.build_opener(NoRedirect())
+        self.last_finished = None
+        self.requests = 0
+
+    def get(self, schedule, endpoint, **extra):
+        if self.last_finished is not None:
+            time.sleep(max(0, DELAY - (time.monotonic() - self.last_finished)))
+        url = BASE + urllib.parse.quote(schedule, safe="") + "/" + endpoint
+        url += "?" + urllib.parse.urlencode({**PARAMS, **extra})
+        req = urllib.request.Request(url, headers={
+            "Accept": "application/json", "User-Agent": "MobiKino-EPG/1.0"
+        })
+        self.requests += 1
+        try:
+            with self.opener.open(req, timeout=30) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as exc:
+            retry = exc.headers.get("Retry-After")
+            message = f"{schedule}/{endpoint}: HTTP {exc.code}"
+            if retry:
+                message += f"; Retry-After: {retry}"
+            raise StopUpdate(message + "; запросы прекращены, старый XML сохранён") from exc
+        except (OSError, ValueError) as exc:
+            raise StopUpdate(f"{schedule}/{endpoint}: {exc}; обновление остановлено") from exc
+        finally:
+            self.last_finished = time.monotonic()
+
+def window(now):
+    start = now.astimezone(YEREVAN).replace(hour=0, minute=0, second=0, microsecond=0)
+    return start, start + timedelta(days=7)
+
+def parse_events(pages, start, end):
+    found = {}
+    for page in pages:
+        for e in page["events"]:
+            begin, stop = dt(e["scheduledFor"]["begin"]), dt(e["scheduledFor"]["end"])
+            if stop <= begin:
+                continue
+            title = str(e.get("title") or "").strip()
+            if title and begin < end and stop > start:
+                found[(begin, stop, title)] = (begin, stop, title)
+    return sorted(found.values())
+
+def collect(client, schedule, start, end):
+    index = client.get(schedule, "index")
+    pages = [p for p in index["pages"]
+             if dt(p["coveredInterval"]["begin"]) < end
+             and dt(p["coveredInterval"]["end"]) > start]
+    pages.sort(key=lambda p: dt(p["coveredInterval"]["begin"]))
+    wanted = [p["pageId"] for p in pages]
+    remaining = set(wanted)
+    collected = []
+    for _ in range(MAX_SPREADS):
+        if not remaining:
+            break
+        # A spread usually includes the previous, current and next 12h pages.
+        i = next(i for i, key in enumerate(wanted) if key in remaining)
+        central = wanted[i+1] if i+1 < len(wanted) and wanted[i+1] in remaining else wanted[i]
+        result = client.get(schedule, "spread", centralPageId=central)
+        returned = result["pagesWithEvents"]
+        covered = {p["pageId"] for p in returned} & remaining
+        if not covered:
+            raise StopUpdate(f"{schedule}: spread не вернул запрошенные страницы")
+        remaining -= covered
+        collected.extend(returned)
+    if remaining:
+        raise StopUpdate(f"{schedule}: превышен предел запросов")
+    events = parse_events(collected, start, end)
+    if pages:
+        print(f"{schedule}: {len(events)} передач; до {dt(pages[-1]['coveredInterval']['end']):%d.%m %H:%M}", flush=True)
+    else:
+        print(f"{schedule}: нет доступных дат", flush=True)
+    return events
+
+def build(channels, schedules, previous, start, end):
+    root = ET.Element("tv", {"generator-info-name": "MobiKino-EPG"})
+    for c in channels:
+        elem = ET.SubElement(root, "channel", id="mobikino."+c["id"])
+        ET.SubElement(elem, "display-name").text = c["name"]
+        if c.get("logo"):
+            ET.SubElement(elem, "icon", src=c["logo"])
+    old = {}
+    if previous is not None:
+        for p in previous.findall("programme"):
+            old.setdefault(p.get("channel"), []).append(p)
+    for c in channels:
+        cid = "mobikino."+c["id"]
+        events = schedules.get(c["schedule_id"], [])
+        if not events:
+            # Retain only still-relevant old entries for channels with no new data.
+            for p in old.get(cid, []):
+                a = datetime.strptime(p.attrib["start"], "%Y%m%d%H%M%S %z")
+                b = datetime.strptime(p.attrib["stop"], "%Y%m%d%H%M%S %z")
+                if a < end and b > start:
+                    root.append(p)
+            continue
+        for a, b, title in events:
+            p = ET.SubElement(root, "programme", channel=cid, start=xmltime(a), stop=xmltime(b))
+            ET.SubElement(p, "title").text = title
+    if not root.findall("programme"):
+        raise StopUpdate("Ни одной передачи: прежний EPG не заменён")
+    return root
+
+def atomic_write(root, path):
+    ET.indent(root, space="  ")
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
+            tmp = Path(f.name)
+            ET.ElementTree(root).write(f, encoding="utf-8", xml_declaration=True)
+        ET.parse(tmp)
+        os.replace(tmp, path)
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
+
+def main():
+    if os.environ.get("MOBIKINO_ALLOWED") != "yes":
+        print("Обновление выключено: необходимо разрешение поставщика на автоматический доступ.")
+        return 0
+    mode = os.environ.get("MOBIKINO_MODE", "pilot")
+    if mode not in ("pilot", "all"):
+        raise StopUpdate("MOBIKINO_MODE должен быть pilot или all")
+    channels = json.loads((ROOT / "channels.json").read_text(encoding="utf-8"))
+    ids = set(c["schedule_id"] for c in channels if c["schedule_id"])
+    requested = list(PILOT) if mode == "pilot" else sorted(ids)
+    selected = [c for c in channels if c["schedule_id"] and c["schedule_id"] in requested]
+    path = ROOT / "epg.xml"
+    previous = ET.parse(path).getroot() if path.exists() else None
+    start, end = window(datetime.now(YEREVAN))
+    client = Client()
+    result = {s: collect(client, s, start, end) for s in requested if s in ids}
+    if not any(result.values()):
+        raise StopUpdate("Источник не вернул новых передач; старый EPG сохранён")
+    # The pilot must not accidentally remove non-pilot channels from an older full feed.
+    if mode == "pilot" and previous is not None:
+        old_ids = {c.get("id") for c in previous.findall("channel")}
+        selected = [c for c in channels if c in selected or "mobikino."+c["id"] in old_ids]
+    root = build(selected, result, previous, start, end)
+    atomic_write(root, path)
+    print(f"Готово: {len(selected)} каналов, {len(root.findall('programme'))} передач, {client.requests} запросов")
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (StopUpdate, OSError, ValueError, KeyError, TypeError, ET.ParseError) as exc:
+        print(f"ОСТАНОВКА: {exc}", file=sys.stderr)
+        sys.exit(1)

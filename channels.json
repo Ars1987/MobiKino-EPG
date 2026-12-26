@@ -1,0 +1,1185 @@
+[
+  {
+    "id": "559d1f1278d72701950089d8",
+    "name": "Хабар HD",
+    "number": 2,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559d1f1278d72701950089d8.png",
+    "schedule_id": "000000661"
+  },
+  {
+    "id": "559d1ec678d72701950089d6",
+    "name": "24KZ",
+    "number": 3,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559d1ec678d72701950089d6.png",
+    "schedule_id": "000000938"
+  },
+  {
+    "id": "559d1e3078d72701950089d3",
+    "name": "КТК",
+    "number": 4,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559d1e3078d72701950089d3.png",
+    "schedule_id": "000000672"
+  },
+  {
+    "id": "559d416078d7270195008a66",
+    "name": "Первый канал Евразия",
+    "number": 5,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559d416078d7270195008a66.png",
+    "schedule_id": "000000669"
+  },
+  {
+    "id": "652d4445b75b0aad2a8f1418",
+    "name": "Sport Plus Qazaqstan HD",
+    "number": 6,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_652d4445b75b0aad2a8f1418.png",
+    "schedule_id": "000008731"
+  },
+  {
+    "id": "559d1ebb78d72701950089d5",
+    "name": "Седьмой канал",
+    "number": 7,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559d1ebb78d72701950089d5.png",
+    "schedule_id": "000000659"
+  },
+  {
+    "id": "69d7843efb3409fd69ee473b",
+    "name": "ONE Championship",
+    "number": 8,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/6cbeac83-1730-42cf-8b92-a30333f27650.png",
+    "schedule_id": "000009571"
+  },
+  {
+    "id": "6a5e1ee7517ebce1915ca8e7",
+    "name": "Qonaev Media",
+    "number": 9,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/7256ad26-1eda-41f2-8b75-5b527621cf79.png",
+    "schedule_id": "000009415"
+  },
+  {
+    "id": "559d224e78d7270195008a15",
+    "name": "Новое Телевидение",
+    "number": 10,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559d224e78d7270195008a15.png",
+    "schedule_id": "000001380"
+  },
+  {
+    "id": "559d1dcb78d72701950089d2",
+    "name": "Almaty TV",
+    "number": 11,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559d1dcb78d72701950089d2.png",
+    "schedule_id": "000000667"
+  },
+  {
+    "id": "559d41b978d7270195008a67",
+    "name": "Jibek Joly HD",
+    "number": 13,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559d41b978d7270195008a67.png",
+    "schedule_id": "000000941"
+  },
+  {
+    "id": "559d209878d72701950089f5",
+    "name": "Туран ТВ",
+    "number": 14,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559d209878d72701950089f5.png",
+    "schedule_id": "000001404"
+  },
+  {
+    "id": "571a017c4e2e6750a693cc3b",
+    "name": "Жетысу",
+    "number": 15,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_571a017c4e2e6750a693cc3b.png",
+    "schedule_id": "000001458"
+  },
+  {
+    "id": "535f6608ebf8c403a1001bfb",
+    "name": "МИР 24",
+    "number": 16,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_535f6608ebf8c403a1001bfb.png",
+    "schedule_id": "000000560"
+  },
+  {
+    "id": "6af59d93dee9aaef47bf8573",
+    "name": "Qadam",
+    "number": 18,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/7a4cce82-9a39-434d-ac56-2fbe615c700a.png",
+    "schedule_id": "000007309"
+  },
+  {
+    "id": "59f2f908a12e9e27dc8a5977",
+    "name": "Atameken Business",
+    "number": 19,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_59f2f908a12e9e27dc8a5977.png",
+    "schedule_id": "000002745"
+  },
+  {
+    "id": "681228400e54f6bbf7e1bed0",
+    "name": "5 канал",
+    "number": 20,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_681228400e54f6bbf7e1bed0.png",
+    "schedule_id": "000000950"
+  },
+  {
+    "id": "6526c312b75b0aad2a8f128d",
+    "name": "Munara TV",
+    "number": 21,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_6526c312b75b0aad2a8f128d.jpg",
+    "schedule_id": "000007563"
+  },
+  {
+    "id": "682c581beb1e39910c7b8173",
+    "name": "ТДК-42",
+    "number": 23,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_682c581beb1e39910c7b8173.png",
+    "schedule_id": "000001507"
+  },
+  {
+    "id": "682c589ceb1e39910c7b8179",
+    "name": "HAN-TV",
+    "number": 24,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_682c589ceb1e39910c7b8179.png",
+    "schedule_id": "000008062"
+  },
+  {
+    "id": "682c58d8eb1e39910c7b817f",
+    "name": "Уакыт ТВ",
+    "number": 25,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_682c58d8eb1e39910c7b817f.png",
+    "schedule_id": ""
+  },
+  {
+    "id": "682c5918eb1e39910c7b8185",
+    "name": "Alatau",
+    "number": 26,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_682c5918eb1e39910c7b8185.png",
+    "schedule_id": "000008996"
+  },
+  {
+    "id": "559e412978d7270195008a72",
+    "name": "Muzzone",
+    "number": 28,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559e412978d7270195008a72.png",
+    "schedule_id": "000000783"
+  },
+  {
+    "id": "6a1ec230616789ab608e3db9",
+    "name": "Almaty TV HD",
+    "number": 29,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/693a1577-2fe4-4cf5-969f-458e2b69a533.png",
+    "schedule_id": "000000667"
+  },
+  {
+    "id": "642cb25caa0f504df48a1502",
+    "name": "НТК",
+    "number": 30,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_642cb25caa0f504df48a1502.png",
+    "schedule_id": "000000673"
+  },
+  {
+    "id": "54726a1d4e2e675987006a4b",
+    "name": "Муз ТВ",
+    "number": 31,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/7227b37d-3993-4f33-955c-1371b7820f51.png",
+    "schedule_id": "000000073"
+  },
+  {
+    "id": "642cb0c0aa0f504df48a14e1",
+    "name": "Алау-ТВ",
+    "number": 32,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_642cb0c0aa0f504df48a14e1.png",
+    "schedule_id": "000001511"
+  },
+  {
+    "id": "57bb6e6c4e2e6775aedaa771",
+    "name": "Твоё Телевидение",
+    "number": 33,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_57bb6e6c4e2e6775aedaa771.png",
+    "schedule_id": "000002721"
+  },
+  {
+    "id": "6a5e20c3b0ed90022f307fed",
+    "name": "KÓKSHE тест",
+    "number": 34,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/3258e19c-0fea-4501-9e35-b46d2c67d804.png",
+    "schedule_id": "000003021"
+  },
+  {
+    "id": "6a5e216e72dbd2ed150b1ca4",
+    "name": "АQТO'BE",
+    "number": 35,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/268a23a2-82cf-4d59-b6ac-fc0b6cd5ffaf.png",
+    "schedule_id": "000001571"
+  },
+  {
+    "id": "6a5e22a8df024aa8d4dd6dbd",
+    "name": "ATYRAÝ",
+    "number": 36,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/3388749d-be6d-4a6c-89b5-031ba0d1b667.png",
+    "schedule_id": "000001570"
+  },
+  {
+    "id": "6a5e2343df024aa8d4dd6dc1",
+    "name": "ALTAI",
+    "number": 37,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/b495c40a-1fe9-4c21-90d6-572655c5952c.png",
+    "schedule_id": "000001572"
+  },
+  {
+    "id": "6a5e243672dbd2ed150b1caf",
+    "name": "AQJAIYQ",
+    "number": 39,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/71ed8045-039a-4da4-8f6f-606576688472.png",
+    "schedule_id": "000001689"
+  },
+  {
+    "id": "6a5e24aeb0ed90022f307ff6",
+    "name": "SARYARQA",
+    "number": 40,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/74ed03f7-dbd0-4f09-8e7f-0e24bd4b6e48.png",
+    "schedule_id": "000003146"
+  },
+  {
+    "id": "642cb423aa0f504df48a1514",
+    "name": "Caspian News",
+    "number": 41,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_642cb423aa0f504df48a1514.png",
+    "schedule_id": "000006235"
+  },
+  {
+    "id": "61cdbf0c493dbd2692772acc",
+    "name": "Turkistan ",
+    "number": 42,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_61cdbf0c493dbd2692772acc.png",
+    "schedule_id": "000007248"
+  },
+  {
+    "id": "67cf29816c5c3be8c5e0299a",
+    "name": "DW",
+    "number": 43,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_67cf29816c5c3be8c5e0299a.png",
+    "schedule_id": "000000291"
+  },
+  {
+    "id": "559d1f7e78d72701950089dd",
+    "name": "CNN",
+    "number": 44,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559d1f7e78d72701950089dd.png",
+    "schedule_id": "000000707"
+  },
+  {
+    "id": "53cf61ed8a2279081900074b",
+    "name": "BBC News",
+    "number": 45,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_53cf61ed8a2279081900074b.png",
+    "schedule_id": "000000014"
+  },
+  {
+    "id": "559d23a778d7270195008a32",
+    "name": "Мир",
+    "number": 46,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559d23a778d7270195008a32.png",
+    "schedule_id": "000002555"
+  },
+  {
+    "id": "6a0ca6860946af771eaec167",
+    "name": "RTVi",
+    "number": 47,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/60cb0b2f-fbe3-4ddf-9912-b40124fc629f.png",
+    "schedule_id": "000000039"
+  },
+  {
+    "id": "67cf268c6c5c3be8c5e0296a",
+    "name": "France 24",
+    "number": 48,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_67cf268c6c5c3be8c5e0296a.png",
+    "schedule_id": "000000290"
+  },
+  {
+    "id": "6a5e2514df024aa8d4dd6dc5",
+    "name": "QOSTANAI",
+    "number": 50,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/97da01cc-18d7-4002-acdb-6fc80323a8ea.png",
+    "schedule_id": "000001521"
+  },
+  {
+    "id": "6a5e29d4b0ed90022f307ffd",
+    "name": "QYZYLORDA",
+    "number": 51,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/6f3b1a05-6e6b-429c-9273-20c1ae976627.png",
+    "schedule_id": "000003246"
+  },
+  {
+    "id": "6a5e2a24517ebce1915ca8fb",
+    "name": "MAŃǴYSTAY",
+    "number": 52,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/5848e63c-1ea2-4bce-81f5-751be476cb35.png",
+    "schedule_id": "000003247"
+  },
+  {
+    "id": "6a5e2a7a72dbd2ed150b1cb6",
+    "name": "ERTIS",
+    "number": 53,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/a2ef5a7c-f5e5-4233-88a0-4968040fdd36.png",
+    "schedule_id": "000003248"
+  },
+  {
+    "id": "6a5e2ac87b35840d292cce18",
+    "name": "QYZYLJAR",
+    "number": 54,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/d778ae1a-60a2-4708-8099-3b48363dad12.png",
+    "schedule_id": "000003249"
+  },
+  {
+    "id": "6a5e2b0c7b35840d292cce1c",
+    "name": "SEMEI",
+    "number": 55,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/a1893bfc-13aa-4315-b2c6-dbf722394a5c.png",
+    "schedule_id": "000003250"
+  },
+  {
+    "id": "6a5e2b5b517ebce1915ca902",
+    "name": "ON'TU'STIK",
+    "number": 56,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/af72c7ef-1baa-40b6-ad91-87fbf44345aa.png",
+    "schedule_id": "000003251"
+  },
+  {
+    "id": "6a7b66bf430b4e4361dd7b7e",
+    "name": "Sensa World",
+    "number": 56,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/c6498050-390a-4dbd-a687-018d76a82be3.png",
+    "schedule_id": "000009604"
+  },
+  {
+    "id": "6b059e053b3781dd85f60473",
+    "name": "Ассамблея ТВ",
+    "number": 57,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/fa16a318-217f-42c1-a350-38ada6dfa731.png",
+    "schedule_id": "000008154"
+  },
+  {
+    "id": "59f31f4fa12e9e27dc8a597f",
+    "name": "Кинопремьера",
+    "number": 105,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/a70806b9-f28e-404b-b9d4-d9bf27361467.png",
+    "schedule_id": "000007803"
+  },
+  {
+    "id": "56c74ec94e2e67121b9cbbfd",
+    "name": "Мужское кино",
+    "number": 106,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/8cf153b2-fc7f-40d1-b021-99df18d9154e.png",
+    "schedule_id": "000007784"
+  },
+  {
+    "id": "56c74e114e2e67121b9cbbf0",
+    "name": "Киномикс",
+    "number": 107,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/220412c7-4db2-4dcc-9b52-f3a1ed86cf74.png",
+    "schedule_id": "000007628"
+  },
+  {
+    "id": "5ace2ca6a46eaa0e9f5c9fc4",
+    "name": "Киносемья",
+    "number": 108,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/142ed3f6-4880-42ff-a6af-b78f0eaeadb8.png",
+    "schedule_id": "000007629"
+  },
+  {
+    "id": "56c74ee24e2e67121b9cbc00",
+    "name": "Кинохит HD",
+    "number": 109,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/70d3a535-be6c-47df-a0f6-f4b77ecfb356.png",
+    "schedule_id": "000007632"
+  },
+  {
+    "id": "5eb445ed8ee1a6ba3d74f069",
+    "name": "Киноужас HD",
+    "number": 110,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/b52ef810-d02e-4b0d-9b0b-b9d643143959.png",
+    "schedule_id": "000005279"
+  },
+  {
+    "id": "544aaf554e2e6714be008eaa",
+    "name": "Кинокомедия",
+    "number": 111,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/642b39ce-02ac-4a2c-8d8a-b37025d56a48.png",
+    "schedule_id": "000007700"
+  },
+  {
+    "id": "5eba95938ee1a6ba3d74f077",
+    "name": "Киносвидание HD",
+    "number": 114,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/9b33875b-2530-4be5-bd1f-eb520e66b301.png",
+    "schedule_id": "000007626"
+  },
+  {
+    "id": "545a8a5c4e2e6728450001a5",
+    "name": "Киносерия",
+    "number": 121,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/d558b2b4-678e-4804-805a-cec3f18cc1ff.png",
+    "schedule_id": "000007701"
+  },
+  {
+    "id": "603d123c5c1ee21399b5f024",
+    "name": "Родное кино",
+    "number": 122,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/e9cf2011-a629-455e-a708-bf44c4283e0d.png",
+    "schedule_id": "000007630"
+  },
+  {
+    "id": "5eba97048ee1a6ba3d74f07d",
+    "name": "Наше новое кино",
+    "number": 123,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/1e7d6261-a2f3-436d-aa16-5810fca90c00.png",
+    "schedule_id": "000007630"
+  },
+  {
+    "id": "67f3f5420e54f6bbf7e1ba9c",
+    "name": "Киносвидание",
+    "number": 124,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/1334dbd9-e80b-4570-82e6-ef59925cab06.png",
+    "schedule_id": "000007626"
+  },
+  {
+    "id": "5bfbf059a46eaa1e1bd24a92",
+    "name": "Дорама HD",
+    "number": 125,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_5bfbf059a46eaa1e1bd24a92.png",
+    "schedule_id": "000003392"
+  },
+  {
+    "id": "63abf534372d0d55bca7fee9",
+    "name": "START World HD",
+    "number": 126,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/ab4d8fae-3e6c-476f-814a-acaccce62022.png",
+    "schedule_id": "000007818"
+  },
+  {
+    "id": "67f3f4da0e54f6bbf7e1ba8e",
+    "name": "Кинохит",
+    "number": 127,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/998d53d1-5d29-40c6-86b1-927eb93719cc.png",
+    "schedule_id": ""
+  },
+  {
+    "id": "63abf55971487e3f72850796",
+    "name": "START Air HD",
+    "number": 130,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/117a7eb6-2a92-4f6c-bab5-29c74e812f47.png",
+    "schedule_id": "000007815"
+  },
+  {
+    "id": "67cf2a2c6c5c3be8c5e029a5",
+    "name": "Hollywood",
+    "number": 131,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_67cf2a2c6c5c3be8c5e029a5.png",
+    "schedule_id": "000000031"
+  },
+  {
+    "id": "670919e48c8dfd7e8ed127a1",
+    "name": "9-1-1 HD",
+    "number": 132,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/4c9d676b-bccb-4a2e-aea3-3efe77345c6b.png",
+    "schedule_id": "000008739"
+  },
+  {
+    "id": "55b93a3778d7277bd900008e",
+    "name": "Ретро",
+    "number": 133,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/f34310eb-35f5-4ec6-8b19-b3f5903fb256.png",
+    "schedule_id": "000000094"
+  },
+  {
+    "id": "535f5e82ebf8c403a1001be0",
+    "name": "Индия",
+    "number": 134,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/b60f609e-2b5a-431e-b2f2-e556b542c03a.png",
+    "schedule_id": "000000237"
+  },
+  {
+    "id": "55b9397478d7277bd900008c",
+    "name": "Еврокино",
+    "number": 135,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/9ea36076-d958-475e-b87c-210baf4eb1c9.png",
+    "schedule_id": "000000152"
+  },
+  {
+    "id": "67091cee8c8dfd7e8ed127ac",
+    "name": "Plan B",
+    "number": 141,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_67091cee8c8dfd7e8ed127ac.png",
+    "schedule_id": "000007625"
+  },
+  {
+    "id": "67091dd38c8dfd7e8ed127b7",
+    "name": "VESNA HD",
+    "number": 142,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/9d31443f-584b-40ef-b3a2-3ae1abd7b843.png",
+    "schedule_id": "000008780"
+  },
+  {
+    "id": "67cf25d96c5c3be8c5e0295f",
+    "name": "Sumiko",
+    "number": 143,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_67cf25d96c5c3be8c5e0295f.png",
+    "schedule_id": "000008690"
+  },
+  {
+    "id": "559d21e178d7270195008a0a",
+    "name": "Индийское кино",
+    "number": 144,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/73a2f946-3fad-4b16-a180-65823b3957d7.png",
+    "schedule_id": "000007633"
+  },
+  {
+    "id": "6526a8b0b75b0aad2a8f1256",
+    "name": "Flix Snip HD",
+    "number": 145,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_6526a8b0b75b0aad2a8f1256.png",
+    "schedule_id": "000004466"
+  },
+  {
+    "id": "55b939d878d7277bd900008d",
+    "name": "Русский иллюзион",
+    "number": 146,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/7bb6cbd2-5ab0-4f0c-8642-fd79a875c736.png",
+    "schedule_id": "000000102"
+  },
+  {
+    "id": "559d203878d72701950089ec",
+    "name": "Иллюзион+",
+    "number": 147,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/3afb07fa-8b5d-4919-a0d6-d199b65b7099.png",
+    "schedule_id": "000000058"
+  },
+  {
+    "id": "67cf27bf6c5c3be8c5e0297a",
+    "name": "Bollywood HD",
+    "number": 148,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_67cf27bf6c5c3be8c5e0297a.png",
+    "schedule_id": "000001419"
+  },
+  {
+    "id": "655b608678dd68bc93ac9bd9",
+    "name": "Дорама",
+    "number": 149,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_655b608678dd68bc93ac9bd9.png",
+    "schedule_id": "000003392"
+  },
+  {
+    "id": "6540f8ac19c5e444aaf20a9d",
+    "name": "FlixSnip HD (Eng)",
+    "number": 152,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_6540f8ac19c5e444aaf20a9d.png",
+    "schedule_id": "000004466"
+  },
+  {
+    "id": "6b059d54b4a69b71e880cf6f",
+    "name": "Цветняшки ТВ",
+    "number": 202,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/d8acf540-ca74-41d2-9554-4ef9a8b821bd.png",
+    "schedule_id": "000009742"
+  },
+  {
+    "id": "642ff40faa0f504df48a2896",
+    "name": "Капитан фантастика HD",
+    "number": 203,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_642ff40faa0f504df48a2896.png",
+    "schedule_id": "000001474"
+  },
+  {
+    "id": "642ca771aa0f504df48a1468",
+    "name": "Рыжий HD",
+    "number": 204,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_642ca771aa0f504df48a1468.png",
+    "schedule_id": "000001445"
+  },
+  {
+    "id": "559d1f4e78d72701950089da",
+    "name": "TiJi",
+    "number": 205,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559d1f4e78d72701950089da.png",
+    "schedule_id": "000000174"
+  },
+  {
+    "id": "559d1f9078d72701950089de",
+    "name": "Gulli Girl",
+    "number": 206,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559d1f9078d72701950089de.png",
+    "schedule_id": "000000284"
+  },
+  {
+    "id": "559d202578d72701950089eb",
+    "name": "Детский",
+    "number": 207,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/f630fded-5b0c-44d4-a57f-15fa0a8c4ec3.png",
+    "schedule_id": "000000048"
+  },
+  {
+    "id": "535f5bb0ebf8c403a1001bcd",
+    "name": "Cartoon Network",
+    "number": 208,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_535f5bb0ebf8c403a1001bcd.png",
+    "schedule_id": "000000015"
+  },
+  {
+    "id": "5bfbee62a46eaa1e1bd24a91",
+    "name": "В гостях у сказки",
+    "number": 209,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_5bfbee62a46eaa1e1bd24a91.png",
+    "schedule_id": "000002762"
+  },
+  {
+    "id": "6526c099b75b0aad2a8f1282",
+    "name": "СуперГерои",
+    "number": 216,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/c6b31540-828b-4d02-b5cc-be0870911d78.png",
+    "schedule_id": "000002711"
+  },
+  {
+    "id": "655b668e78dd68bc93ac9bde",
+    "name": "Cartoonito",
+    "number": 219,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_655b668e78dd68bc93ac9bde.png",
+    "schedule_id": "000000160"
+  },
+  {
+    "id": "67091fc78c8dfd7e8ed127c2",
+    "name": "Картун",
+    "number": 220,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_67091fc78c8dfd7e8ed127c2.png",
+    "schedule_id": "000008795"
+  },
+  {
+    "id": "67cf24e36c5c3be8c5e0294f",
+    "name": "Ducktv",
+    "number": 221,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_67cf24e36c5c3be8c5e0294f.png",
+    "schedule_id": "000007676"
+  },
+  {
+    "id": "64f8aec25c048f68266ce486",
+    "name": "Еда Премиум HD",
+    "number": 301,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/1541842c-88a8-4c4f-bbab-94178daf41c2.png",
+    "schedule_id": "000000588"
+  },
+  {
+    "id": "535f5c58ebf8c403a1001bd2",
+    "name": "Кухня HD",
+    "number": 303,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_535f5c58ebf8c403a1001bd2.png",
+    "schedule_id": "000000130"
+  },
+  {
+    "id": "6572da6c78dd68bc93ac9cc0",
+    "name": "Insight TV 4K",
+    "number": 304,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_6572da6c78dd68bc93ac9cc0.png",
+    "schedule_id": "000001822"
+  },
+  {
+    "id": "67f4dcfd0e54f6bbf7e1bae7",
+    "name": "Авто Плюс",
+    "number": 305,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_67f4dcfd0e54f6bbf7e1bae7.png",
+    "schedule_id": "000000185"
+  },
+  {
+    "id": "559d21fe78d7270195008a0d",
+    "name": "Ностальгия",
+    "number": 306,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559d21fe78d7270195008a0d.png",
+    "schedule_id": "000000076"
+  },
+  {
+    "id": "559d23bb78d7270195008a34",
+    "name": "Драйв",
+    "number": 307,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/7177e7d1-be9e-4f85-9475-cd593e9d087b.png",
+    "schedule_id": "000000052"
+  },
+  {
+    "id": "681221140e54f6bbf7e1bea9",
+    "name": "Gagsnetwork",
+    "number": 308,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_681221140e54f6bbf7e1bea9.png",
+    "schedule_id": "000006639"
+  },
+  {
+    "id": "67cef8146c5c3be8c5e02890",
+    "name": "Epic!",
+    "number": 309,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_67cef8146c5c3be8c5e02890.png",
+    "schedule_id": "000008814"
+  },
+  {
+    "id": "5bfbf0fda46eaa1e1bd24a93",
+    "name": "Точка отрыва",
+    "number": 314,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/68223387-0962-4d19-915f-d56552217960.png",
+    "schedule_id": "000003208"
+  },
+  {
+    "id": "63da2707372d0d55bca8589e",
+    "name": "Ключ HD",
+    "number": 315,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_63da2707372d0d55bca8589e.png",
+    "schedule_id": "000004585"
+  },
+  {
+    "id": "68384d28eb1e39910c7b842c",
+    "name": "Зал Суда",
+    "number": 316,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_68384d28eb1e39910c7b842c.png",
+    "schedule_id": "000006638"
+  },
+  {
+    "id": "67f3f4360e54f6bbf7e1ba7d",
+    "name": "Кухня",
+    "number": 317,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_67f3f4360e54f6bbf7e1ba7d.png",
+    "schedule_id": "000000130"
+  },
+  {
+    "id": "67f3f55e0e54f6bbf7e1baa4",
+    "name": "Живи HD",
+    "number": 318,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_67f3f55e0e54f6bbf7e1baa4.png",
+    "schedule_id": "000001659"
+  },
+  {
+    "id": "64f9bf4f5c048f68266ceaa9",
+    "name": "Home 4K",
+    "number": 319,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_64f9bf4f5c048f68266ceaa9.png",
+    "schedule_id": "000003156"
+  },
+  {
+    "id": "559d219778d7270195008a04",
+    "name": "Живи!",
+    "number": 320,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559d219778d7270195008a04.png",
+    "schedule_id": "000001659"
+  },
+  {
+    "id": "559d434d78d7270195008a6c",
+    "name": "Авто24",
+    "number": 323,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/be138054-732d-4b2e-83d7-652106e8c867.png",
+    "schedule_id": "000000815"
+  },
+  {
+    "id": "535f7cbfebf8c403a10050a9",
+    "name": "365 дней ТВ",
+    "number": 324,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_535f7cbfebf8c403a10050a9.png",
+    "schedule_id": "000007785"
+  },
+  {
+    "id": "6526c5d7b75b0aad2a8f1293",
+    "name": "Fashion&LifeStyle HD",
+    "number": 326,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_6526c5d7b75b0aad2a8f1293.png",
+    "schedule_id": "000000439"
+  },
+  {
+    "id": "63da283d71487e3f728623b7",
+    "name": "ЖЕНСКИЙ ЖУРНАЛ",
+    "number": 327,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/6a3ff224-84bd-4818-a389-c24ed14f30a5.png",
+    "schedule_id": "000008065"
+  },
+  {
+    "id": "535f7d78ebf8c403a10050af",
+    "name": "World Fashion Channel",
+    "number": 328,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_535f7d78ebf8c403a10050af.png",
+    "schedule_id": "000000257"
+  },
+  {
+    "id": "6812271b0e54f6bbf7e1beba",
+    "name": "НВВ",
+    "number": 329,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_6812271b0e54f6bbf7e1beba.png",
+    "schedule_id": "000008614"
+  },
+  {
+    "id": "6812278a0e54f6bbf7e1bec5",
+    "name": "НИК",
+    "number": 330,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_6812278a0e54f6bbf7e1bec5.png",
+    "schedule_id": "000008615"
+  },
+  {
+    "id": "5472697c4e2e675987006a49",
+    "name": "ТНВ Планета",
+    "number": 331,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_5472697c4e2e675987006a49.png",
+    "schedule_id": "000000418"
+  },
+  {
+    "id": "6a563fd1f6039281620fc8f4",
+    "name": "Среда",
+    "number": 332,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/3ae9d927-9838-4677-a512-ece5d858ec3d.png",
+    "schedule_id": "000008039"
+  },
+  {
+    "id": "642cade1aa0f504df48a14b5",
+    "name": "Загородный",
+    "number": 401,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_642cade1aa0f504df48a14b5.png",
+    "schedule_id": "000003836"
+  },
+  {
+    "id": "6a4e3c877f5fa8863761d3ff",
+    "name": "Дикий",
+    "number": 402,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/56c65c45-82bf-4d0e-b4f5-9193afc121d6.png",
+    "schedule_id": "000003359"
+  },
+  {
+    "id": "5eb447198ee1a6ba3d74f06c",
+    "name": "Discovery Channel",
+    "number": 403,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_5eb447198ee1a6ba3d74f06c.png",
+    "schedule_id": "000009343"
+  },
+  {
+    "id": "5eba96608ee1a6ba3d74f07a",
+    "name": "ТОЧКА.РФ",
+    "number": 404,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/e6d4e151-442a-4f40-8aca-751a5a5cade2.png",
+    "schedule_id": "000007781"
+  },
+  {
+    "id": "6526a6cbb75b0aad2a8f124c",
+    "name": "Арсенал HD",
+    "number": 405,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_6526a6cbb75b0aad2a8f124c.png",
+    "schedule_id": "000005519"
+  },
+  {
+    "id": "642ff4c8aa0f504df48a28a9",
+    "name": "Дикая рыбалка",
+    "number": 410,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_642ff4c8aa0f504df48a28a9.png",
+    "schedule_id": "000003478"
+  },
+  {
+    "id": "559d22d178d7270195008a22",
+    "name": "Телеканал \"Кто есть кто\"",
+    "number": 415,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559d22d178d7270195008a22.png",
+    "schedule_id": "000000307"
+  },
+  {
+    "id": "63da281671487e3f728623af",
+    "name": "Big Planet",
+    "number": 417,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_63da281671487e3f728623af.png",
+    "schedule_id": "000008052"
+  },
+  {
+    "id": "67f4db4d0e54f6bbf7e1bade",
+    "name": "The Explorers",
+    "number": 419,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_67f4db4d0e54f6bbf7e1bade.png",
+    "schedule_id": "000008582"
+  },
+  {
+    "id": "5a02e495a12e9e319a9c6c4c",
+    "name": "Домашние животные",
+    "number": 420,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/82bcd25e-4f14-41c9-b2bb-21485e120c50.png",
+    "schedule_id": "000000146"
+  },
+  {
+    "id": "642ff3b6aa0f504df48a288d",
+    "name": "Первый Космический HD",
+    "number": 421,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_642ff3b6aa0f504df48a288d.png",
+    "schedule_id": "000001220"
+  },
+  {
+    "id": "642ff484aa0f504df48a28a0",
+    "name": "Дикая охота",
+    "number": 422,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_642ff484aa0f504df48a28a0.png",
+    "schedule_id": "000003479"
+  },
+  {
+    "id": "652d1f55b75b0aad2a8f13e9",
+    "name": "Travelxp HD",
+    "number": 423,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_652d1f55b75b0aad2a8f13e9.png",
+    "schedule_id": "000004606"
+  },
+  {
+    "id": "6526a607b75b0aad2a8f1247",
+    "name": "В мире животных HD",
+    "number": 426,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_6526a607b75b0aad2a8f1247.png",
+    "schedule_id": "000001219"
+  },
+  {
+    "id": "642cac30aa0f504df48a14a5",
+    "name": "Охотник и рыболов HD",
+    "number": 427,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_642cac30aa0f504df48a14a5.png",
+    "schedule_id": "000000608"
+  },
+  {
+    "id": "5c62b122a46eaa3652b390bf",
+    "name": "Вопросы и ответы",
+    "number": 428,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/da9311d0-eac3-42b4-ae3c-7150360bef7b.png",
+    "schedule_id": "000000195"
+  },
+  {
+    "id": "59f31a59a12e9e27dc8a597e",
+    "name": "Zooпарк",
+    "number": 429,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_59f31a59a12e9e27dc8a597e.png",
+    "schedule_id": "000000260"
+  },
+  {
+    "id": "559d201b78d72701950089ea",
+    "name": "Рыбалка и Охота",
+    "number": 430,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559d201b78d72701950089ea.png",
+    "schedule_id": "000008763"
+  },
+  {
+    "id": "642caaecaa0f504df48a1497",
+    "name": "Приключения HD",
+    "number": 431,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_642caaecaa0f504df48a1497.png",
+    "schedule_id": "000000277"
+  },
+  {
+    "id": "559ee75878d7270195008a87",
+    "name": "English Club",
+    "number": 433,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559ee75878d7270195008a87.png",
+    "schedule_id": "000008054"
+  },
+  {
+    "id": "642cad107124aa5437e3ed23",
+    "name": "Живая природа HD",
+    "number": 435,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_642cad107124aa5437e3ed23.png",
+    "schedule_id": "000001187"
+  },
+  {
+    "id": "54eafa284e2e6719290377de",
+    "name": "Совершенно секретно",
+    "number": 436,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_54eafa284e2e6719290377de.png",
+    "schedule_id": "000000167"
+  },
+  {
+    "id": "559d201078d72701950089e9",
+    "name": "Усадьба",
+    "number": 440,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/2789fbdf-630f-4adf-8352-b7e99f872c7b.png",
+    "schedule_id": "000000124"
+  },
+  {
+    "id": "559d246e78d7270195008a45",
+    "name": "Travel and Adventure",
+    "number": 441,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559d246e78d7270195008a45.png",
+    "schedule_id": "000000525"
+  },
+  {
+    "id": "55b9475a78d7277bd9002418",
+    "name": "Психология21",
+    "number": 442,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/071a358c-8eb5-4ac2-a8eb-b73dbe614589.png",
+    "schedule_id": "000000147"
+  },
+  {
+    "id": "642ff36a7124aa5437e3f2f1",
+    "name": "Глазами туриста HD",
+    "number": 443,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_642ff36a7124aa5437e3f2f1.png",
+    "schedule_id": "000001414"
+  },
+  {
+    "id": "63da287071487e3f728623bf",
+    "name": "Здоровое ТВ",
+    "number": 444,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/81e4c2e6-7db8-428d-93f3-ef1f44f131c6.png",
+    "schedule_id": "000000057"
+  },
+  {
+    "id": "64395673aa0f504df48a60c8",
+    "name": "MUSEUM",
+    "number": 445,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_64395673aa0f504df48a60c8.png",
+    "schedule_id": "000005885"
+  },
+  {
+    "id": "6526a7b5b75b0aad2a8f1251",
+    "name": "Живи Активно HD",
+    "number": 446,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_6526a7b5b75b0aad2a8f1251.png",
+    "schedule_id": "000006725"
+  },
+  {
+    "id": "535f7ddaebf8c403a10050b1",
+    "name": "Eurosport 1",
+    "number": 503,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_535f7ddaebf8c403a10050b1.png",
+    "schedule_id": "000008994"
+  },
+  {
+    "id": "559ee20078d7270195008a86",
+    "name": "Матч! Планета",
+    "number": 504,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559ee20078d7270195008a86.png",
+    "schedule_id": "000000104"
+  },
+  {
+    "id": "559d211778d72701950089f9",
+    "name": "Eurosport 1 HD",
+    "number": 506,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559d211778d72701950089f9.png",
+    "schedule_id": "000008994"
+  },
+  {
+    "id": "56cf2d9c4e2e67121b9d66ee",
+    "name": "KHL",
+    "number": 507,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/45a172eb-1989-40f5-96b1-9d5b37561848.png",
+    "schedule_id": "000000139"
+  },
+  {
+    "id": "559d24b878d7270195008a4d",
+    "name": "Авто Плюс HD",
+    "number": 508,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559d24b878d7270195008a4d.png",
+    "schedule_id": "000000185"
+  },
+  {
+    "id": "59f72c76a12e9e0175b468e6",
+    "name": "Бокс ТВ",
+    "number": 515,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_59f72c76a12e9e0175b468e6.png",
+    "schedule_id": "000001243"
+  },
+  {
+    "id": "559d22f678d7270195008a26",
+    "name": "Eurosport 2",
+    "number": 517,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559d22f678d7270195008a26.png",
+    "schedule_id": "000008995"
+  },
+  {
+    "id": "56cf2e264e2e67121b9d66fb",
+    "name": "KHL Prime HD",
+    "number": 518,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/461790da-f596-43a3-9b82-6628c8a92a3f.png",
+    "schedule_id": "000000711"
+  },
+  {
+    "id": "6526bc7ab75b0aad2a8f1271",
+    "name": "MMA-TV.COM",
+    "number": 519,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_6526bc7ab75b0aad2a8f1271.png",
+    "schedule_id": "000003689"
+  },
+  {
+    "id": "67cef69f6c5c3be8c5e0287a",
+    "name": "Eurosport 2",
+    "number": 526,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_67cef69f6c5c3be8c5e0287a.png",
+    "schedule_id": "000008995"
+  },
+  {
+    "id": "67cf245b6c5c3be8c5e02944",
+    "name": "Fuel",
+    "number": 527,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_67cf245b6c5c3be8c5e02944.png",
+    "schedule_id": "000002345"
+  },
+  {
+    "id": "6526c92bb75b0aad2a8f12a2",
+    "name": "Trace Sports Stars HD",
+    "number": 529,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_6526c92bb75b0aad2a8f12a2.png",
+    "schedule_id": "000000479"
+  },
+  {
+    "id": "559d225778d7270195008a16",
+    "name": "FON Music",
+    "number": 603,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/cms/live/5a142d12-3ec8-4317-993b-0faf5c23c75a.png",
+    "schedule_id": "000000013"
+  },
+  {
+    "id": "59f72e35a12e9e0175b468e9",
+    "name": "Той Думан",
+    "number": 604,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_59f72e35a12e9e0175b468e9.png",
+    "schedule_id": "000002936"
+  },
+  {
+    "id": "54f62a4c4e2e670118002b45",
+    "name": "Жара ТВ",
+    "number": 605,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_54f62a4c4e2e670118002b45.png",
+    "schedule_id": "000000109"
+  },
+  {
+    "id": "559d235578d7270195008a2f",
+    "name": "МУЗЫКА LIVE",
+    "number": 606,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559d235578d7270195008a2f.png",
+    "schedule_id": "000007792"
+  },
+  {
+    "id": "559d239378d7270195008a30",
+    "name": "1HD",
+    "number": 607,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559d239378d7270195008a30.png",
+    "schedule_id": "000001020"
+  },
+  {
+    "id": "559d1f3778d72701950089d9",
+    "name": "Mezzo",
+    "number": 610,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_559d1f3778d72701950089d9.png",
+    "schedule_id": "000000030"
+  },
+  {
+    "id": "6526c7e3b75b0aad2a8f1298",
+    "name": "Mezzo Live HD",
+    "number": 611,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_6526c7e3b75b0aad2a8f1298.png",
+    "schedule_id": "000000429"
+  },
+  {
+    "id": "6526c885b75b0aad2a8f129d",
+    "name": "Trace Urban HD",
+    "number": 612,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_6526c885b75b0aad2a8f129d.png",
+    "schedule_id": "000000704"
+  },
+  {
+    "id": "67cf2aaf6c5c3be8c5e029b1",
+    "name": "MCM TOP",
+    "number": 613,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_67cf2aaf6c5c3be8c5e029b1.png",
+    "schedule_id": "000000327"
+  },
+  {
+    "id": "67cf28226c5c3be8c5e02985",
+    "name": "Classic Music",
+    "number": 615,
+    "logo": "https://kcell.server-img.lfstrm.tv/images/channel_logos/logo_67cf28226c5c3be8c5e02985.png",
+    "schedule_id": "000007613"
+  }
+]
