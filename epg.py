@@ -31,6 +31,10 @@ MAX_SPREADS = 8
 class StopUpdate(Exception):
     pass
 
+class ScheduleError(Exception):
+    """An isolated HTTP 500 without Retry-After. Do not retry this schedule."""
+    pass
+
 def dt(value):
     value = datetime.fromisoformat(value.replace("Z", "+00:00"))
     if value.tzinfo is None:
@@ -67,6 +71,8 @@ class Client:
             message = f"{schedule}/{endpoint}: HTTP {exc.code}"
             if retry:
                 message += f"; Retry-After: {retry}"
+            if exc.code == 500 and not retry:
+                raise ScheduleError(message) from exc
             raise StopUpdate(message + "; запросы прекращены, старый XML сохранён") from exc
         except (OSError, ValueError) as exc:
             raise StopUpdate(f"{schedule}/{endpoint}: {exc}; обновление остановлено") from exc
@@ -178,6 +184,27 @@ def atomic_write(root, path):
         if tmp is not None:
             tmp.unlink(missing_ok=True)
 
+def collect_all(client, requested, ids, start, end):
+    result = {}
+    skipped = []
+    consecutive_errors = 0
+    for schedule in requested:
+        if schedule not in ids:
+            continue
+        try:
+            result[schedule] = collect(client, schedule, start, end)
+        except ScheduleError as exc:
+            skipped.append(schedule)
+            consecutive_errors += 1
+            print(f"ПРОПУСК: {exc}; без повторного запроса", flush=True)
+            if consecutive_errors >= 2 or len(skipped) >= 3:
+                raise StopUpdate("Повторные HTTP 500: запросы прекращены, старый XML сохранён") from exc
+            print("Пауза 60 секунд после ошибки сервера", flush=True)
+            time.sleep(60)
+        else:
+            consecutive_errors = 0
+    return result, skipped
+
 def main():
     if os.environ.get("MOBIKINO_ALLOWED") != "yes":
         print("Обновление выключено: необходимо разрешение поставщика на автоматический доступ.")
@@ -193,7 +220,7 @@ def main():
     previous = ET.parse(path).getroot() if path.exists() else None
     start, end = window(datetime.now(YEREVAN))
     client = Client()
-    result = {s: collect(client, s, start, end) for s in requested if s in ids}
+    result, skipped = collect_all(client, requested, ids, start, end)
     if not any(result.values()):
         raise StopUpdate("Источник не вернул новых передач; старый EPG сохранён")
     # The pilot must not accidentally remove non-pilot channels from an older full feed.
@@ -202,7 +229,10 @@ def main():
         selected = [c for c in channels if c in selected or "mobikino."+c["id"] in old_ids]
     root = build(selected, result, previous, start, end)
     atomic_write(root, path)
-    print(f"Готово: {len(selected)} каналов, {len(root.findall('programme'))} передач, {client.requests} запросов")
+    with_programme = {p.get("channel") for p in root.findall("programme")}
+    print(f"Готово: {len(with_programme)} из {len(selected)} каналов с передачами, {len(root.findall('programme'))} передач, {client.requests} запросов")
+    if skipped:
+        print("Пропущены расписания (HTTP 500): " + ", ".join(skipped))
 
 if __name__ == "__main__":
     try:
