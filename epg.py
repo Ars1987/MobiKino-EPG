@@ -65,7 +65,16 @@ class Client:
         self.requests += 1
         try:
             with self.opener.open(req, timeout=30) as response:
-                return json.load(response)
+                data = json.load(response)
+                # Honor explicit rate-limit/access errors even in HTTP 200 JSON.
+                if isinstance(data, dict):
+                    error = data.get("error")
+                    containers = [data] + ([error] if isinstance(error, dict) else [])
+                    for obj in containers:
+                        for field in ("status", "statusCode", "code", "httpStatus"):
+                            if str(obj.get(field)) in ("401", "403", "429", "503"):
+                                raise StopUpdate(f"{schedule}/{endpoint}: API отказал в доступе или временно недоступен; старый XML сохранён")
+                return data
         except urllib.error.HTTPError as exc:
             retry = exc.headers.get("Retry-After")
             message = f"{schedule}/{endpoint}: HTTP {exc.code}"
@@ -83,6 +92,13 @@ def window(now):
     start = now.astimezone(YEREVAN).replace(hour=0, minute=0, second=0, microsecond=0)
     return start, start + timedelta(days=7)
 
+def xml_text(value):
+    # XML 1.0 disallows control characters and isolated Unicode surrogates.
+    return "".join(ch for ch in value if ord(ch) in (9, 10, 13)
+                   or 0x20 <= ord(ch) <= 0xD7FF
+                   or 0xE000 <= ord(ch) <= 0xFFFD
+                   or 0x10000 <= ord(ch) <= 0x10FFFF)
+
 def parse_events(pages, start, end):
     found = {}
     for page in pages:
@@ -90,15 +106,15 @@ def parse_events(pages, start, end):
             begin, stop = dt(e["scheduledFor"]["begin"]), dt(e["scheduledFor"]["end"])
             if stop <= begin:
                 continue
-            title = str(e.get("title") or "").strip()
+            title = xml_text(str(e.get("title") or "")).strip()
             if title and begin < end and stop > start:
                 key = (begin, stop, title)
                 logo = e.get("logoUrl")
-                logo = logo.strip() if isinstance(logo, str) else ""
+                logo = xml_text(logo).strip() if isinstance(logo, str) else ""
                 if not logo.startswith(("https://", "http://")):
                     logo = ""
                 description = e.get("eventDescriptionMedium")
-                description = description.strip() if isinstance(description, str) else ""
+                description = xml_text(description).strip() if isinstance(description, str) else ""
                 # Preserve available metadata across overlapping spread pages.
                 if key in found:
                     old = found[key]
@@ -108,37 +124,71 @@ def parse_events(pages, start, end):
     return sorted(found.values())
 
 def collect(client, schedule, start, end):
+    invalid = False
     index = client.get(schedule, "index")
-    pages = [p for p in index["pages"]
-             if dt(p["coveredInterval"]["begin"]) < end
-             and dt(p["coveredInterval"]["end"]) > start]
-    pages.sort(key=lambda p: dt(p["coveredInterval"]["begin"]))
-    wanted = [p["pageId"] for p in pages]
+    raw_pages = index.get("pages") if isinstance(index, dict) else None
+    if not isinstance(raw_pages, list):
+        print(f"ПРЕДУПРЕЖДЕНИЕ: {schedule}/index: отсутствует список pages", flush=True)
+        return [], True, True
+    pages = []
+    for p in raw_pages:
+        try:
+            key = p["pageId"]
+            if not isinstance(key, str) or not key:
+                raise ValueError("pageId")
+            begin = dt(p["coveredInterval"]["begin"])
+            stop = dt(p["coveredInterval"]["end"])
+            if begin < end and stop > start:
+                pages.append((begin, key))
+        except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
+            invalid = True
+    pages.sort()
+    wanted = list(dict.fromkeys(key for _, key in pages))
     remaining = set(wanted)
     collected = []
     for _ in range(MAX_SPREADS):
         if not remaining:
             break
-        # A spread usually includes the previous, current and next 12h pages.
         i = next(i for i, key in enumerate(wanted) if key in remaining)
         central = wanted[i+1] if i+1 < len(wanted) and wanted[i+1] in remaining else wanted[i]
         result = client.get(schedule, "spread", centralPageId=central)
-        returned = result["pagesWithEvents"]
-        covered = {p["pageId"] for p in returned} & remaining
-        # Use only pages listed by the index for this window.
-        collected.extend(p for p in returned if p["pageId"] in wanted)
+        returned = result.get("pagesWithEvents") if isinstance(result, dict) else None
+        if not isinstance(returned, list):
+            print(f"ПРЕДУПРЕЖДЕНИЕ: {schedule}/spread: отсутствует список pagesWithEvents; без повтора", flush=True)
+            invalid = True
+            break
+        covered = set()
+        for p in returned:
+            if not isinstance(p, dict) or not isinstance(p.get("pageId"), str) or not isinstance(p.get("events"), list):
+                invalid = True
+                continue
+            if p["pageId"] not in wanted:
+                continue
+            events = []
+            for item in p["events"]:
+                try:
+                    if not isinstance(item, dict):
+                        raise ValueError("event")
+                    dt(item["scheduledFor"]["begin"])
+                    dt(item["scheduledFor"]["end"])
+                    events.append(item)
+                except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
+                    invalid = True
+            collected.append({"events": events})
+            if p["pageId"] in remaining:
+                covered.add(p["pageId"])
         if not covered:
             print(f"ПРЕДУПРЕЖДЕНИЕ: {schedule}: spread не вернул новые запрошенные страницы; без повтора", flush=True)
             break
         remaining -= covered
-    if remaining:
-        print(f"ПРЕДУПРЕЖДЕНИЕ: {schedule}: неполное расписание, отсутствуют {len(remaining)} страниц", flush=True)
+    if remaining or invalid:
+        print(f"ПРЕДУПРЕЖДЕНИЕ: {schedule}: неполное расписание; отсутствуют {len(remaining)} страниц; структура: {'неполная' if invalid else 'нормальная'}", flush=True)
     events = parse_events(collected, start, end)
     if events:
         print(f"{schedule}: {len(events)} передач; до {max(e[1] for e in events):%d.%m %H:%M}", flush=True)
     else:
         print(f"{schedule}: нет доступных передач", flush=True)
-    return events, bool(remaining)
+    return events, bool(remaining or invalid), invalid
 
 def build(channels, schedules, previous, start, end, partial=()):
     root = ET.Element("tv", {"generator-info-name": "MobiKino-EPG"})
@@ -203,13 +253,25 @@ def collect_all(client, requested, ids, start, end):
     skipped = []
     partial = set()
     consecutive_errors = 0
+    schema_streak = 0
+    schema_total = 0
     for schedule in requested:
         if schedule not in ids:
             continue
         try:
-            result[schedule], incomplete = collect(client, schedule, start, end)
+            result[schedule], incomplete, invalid = collect(client, schedule, start, end)
             if incomplete:
                 partial.add(schedule)
+            if invalid:
+                schema_streak += 1
+                schema_total += 1
+                if schema_streak >= 2 or schema_total >= 3:
+                    print("Повторные неожиданные ответы: запросы прекращены; сохраняем полученные данные и старый EPG для остальных каналов", flush=True)
+                    break
+                print("Пауза 60 секунд после неполного ответа", flush=True)
+                time.sleep(60)
+            else:
+                schema_streak = 0
         except ScheduleError as exc:
             skipped.append(schedule)
             consecutive_errors += 1
@@ -252,6 +314,9 @@ def main():
         print("Пропущены расписания (HTTP 500): " + ", ".join(skipped))
     if partial:
         print("Неполные расписания: " + ", ".join(sorted(partial)))
+    unprocessed = set(requested) - set(result) - set(skipped)
+    if unprocessed:
+        print("Не запрошены в этом запуске: " + ", ".join(sorted(unprocessed)))
 
 if __name__ == "__main__":
     try:
