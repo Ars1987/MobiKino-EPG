@@ -86,7 +86,19 @@ def parse_events(pages, start, end):
                 continue
             title = str(e.get("title") or "").strip()
             if title and begin < end and stop > start:
-                found[(begin, stop, title)] = (begin, stop, title)
+                key = (begin, stop, title)
+                logo = e.get("logoUrl")
+                logo = logo.strip() if isinstance(logo, str) else ""
+                if not logo.startswith(("https://", "http://")):
+                    logo = ""
+                description = e.get("eventDescriptionMedium")
+                description = description.strip() if isinstance(description, str) else ""
+                # Preserve available metadata across overlapping spread pages.
+                if key in found:
+                    old = found[key]
+                    logo = logo or old[3]
+                    description = description or old[4]
+                found[key] = (begin, stop, title, logo, description)
     return sorted(found.values())
 
 def collect(client, schedule, start, end):
@@ -142,9 +154,13 @@ def build(channels, schedules, previous, start, end):
                 if a < end and b > start:
                     root.append(p)
             continue
-        for a, b, title in events:
+        for a, b, title, logo, description in events:
             p = ET.SubElement(root, "programme", channel=cid, start=xmltime(a), stop=xmltime(b))
             ET.SubElement(p, "title").text = title
+            if description:
+                ET.SubElement(p, "desc").text = description
+            if logo:
+                ET.SubElement(p, "icon", src=logo)
     if not root.findall("programme"):
         raise StopUpdate("Ни одной передачи: прежний EPG не заменён")
     return root
