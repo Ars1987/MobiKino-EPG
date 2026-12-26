@@ -125,20 +125,22 @@ def collect(client, schedule, start, end):
         result = client.get(schedule, "spread", centralPageId=central)
         returned = result["pagesWithEvents"]
         covered = {p["pageId"] for p in returned} & remaining
+        # Use only pages listed by the index for this window.
+        collected.extend(p for p in returned if p["pageId"] in wanted)
         if not covered:
-            raise StopUpdate(f"{schedule}: spread не вернул запрошенные страницы")
+            print(f"ПРЕДУПРЕЖДЕНИЕ: {schedule}: spread не вернул новые запрошенные страницы; без повтора", flush=True)
+            break
         remaining -= covered
-        collected.extend(returned)
     if remaining:
-        raise StopUpdate(f"{schedule}: превышен предел запросов")
+        print(f"ПРЕДУПРЕЖДЕНИЕ: {schedule}: неполное расписание, отсутствуют {len(remaining)} страниц", flush=True)
     events = parse_events(collected, start, end)
-    if pages:
-        print(f"{schedule}: {len(events)} передач; до {dt(pages[-1]['coveredInterval']['end']):%d.%m %H:%M}", flush=True)
+    if events:
+        print(f"{schedule}: {len(events)} передач; до {max(e[1] for e in events):%d.%m %H:%M}", flush=True)
     else:
-        print(f"{schedule}: нет доступных дат", flush=True)
-    return events
+        print(f"{schedule}: нет доступных передач", flush=True)
+    return events, bool(remaining)
 
-def build(channels, schedules, previous, start, end):
+def build(channels, schedules, previous, start, end, partial=()):
     root = ET.Element("tv", {"generator-info-name": "MobiKino-EPG"})
     for c in channels:
         elem = ET.SubElement(root, "channel", id="mobikino."+c["id"])
@@ -160,13 +162,25 @@ def build(channels, schedules, previous, start, end):
                 if a < end and b > start:
                     root.append(p)
             continue
+        programmes = []
         for a, b, title, logo, description in events:
-            p = ET.SubElement(root, "programme", channel=cid, start=xmltime(a), stop=xmltime(b))
+            p = ET.Element("programme", channel=cid, start=xmltime(a), stop=xmltime(b))
             ET.SubElement(p, "title").text = title
             if description:
                 ET.SubElement(p, "desc").text = description
             if logo:
                 ET.SubElement(p, "icon", src=logo)
+            programmes.append((a, b, p))
+        if c["schedule_id"] in partial:
+            # Fill gaps in partial schedules with still-relevant previous entries.
+            # New programmes always take precedence over overlapping old ones.
+            for p in old.get(cid, []):
+                a = datetime.strptime(p.attrib["start"], "%Y%m%d%H%M%S %z")
+                b = datetime.strptime(p.attrib["stop"], "%Y%m%d%H%M%S %z")
+                if a < end and b > start and not any(a < y and b > x for x, y, _ in programmes):
+                    programmes.append((a, b, p))
+        for _, _, p in sorted(programmes, key=lambda entry: (entry[0], entry[1])):
+            root.append(p)
     if not root.findall("programme"):
         raise StopUpdate("Ни одной передачи: прежний EPG не заменён")
     return root
@@ -187,12 +201,15 @@ def atomic_write(root, path):
 def collect_all(client, requested, ids, start, end):
     result = {}
     skipped = []
+    partial = set()
     consecutive_errors = 0
     for schedule in requested:
         if schedule not in ids:
             continue
         try:
-            result[schedule] = collect(client, schedule, start, end)
+            result[schedule], incomplete = collect(client, schedule, start, end)
+            if incomplete:
+                partial.add(schedule)
         except ScheduleError as exc:
             skipped.append(schedule)
             consecutive_errors += 1
@@ -203,7 +220,7 @@ def collect_all(client, requested, ids, start, end):
             time.sleep(60)
         else:
             consecutive_errors = 0
-    return result, skipped
+    return result, skipped, partial
 
 def main():
     if os.environ.get("MOBIKINO_ALLOWED") != "yes":
@@ -220,19 +237,21 @@ def main():
     previous = ET.parse(path).getroot() if path.exists() else None
     start, end = window(datetime.now(YEREVAN))
     client = Client()
-    result, skipped = collect_all(client, requested, ids, start, end)
+    result, skipped, partial = collect_all(client, requested, ids, start, end)
     if not any(result.values()):
         raise StopUpdate("Источник не вернул новых передач; старый EPG сохранён")
     # The pilot must not accidentally remove non-pilot channels from an older full feed.
     if mode == "pilot" and previous is not None:
         old_ids = {c.get("id") for c in previous.findall("channel")}
         selected = [c for c in channels if c in selected or "mobikino."+c["id"] in old_ids]
-    root = build(selected, result, previous, start, end)
+    root = build(selected, result, previous, start, end, partial)
     atomic_write(root, path)
     with_programme = {p.get("channel") for p in root.findall("programme")}
     print(f"Готово: {len(with_programme)} из {len(selected)} каналов с передачами, {len(root.findall('programme'))} передач, {client.requests} запросов")
     if skipped:
         print("Пропущены расписания (HTTP 500): " + ", ".join(skipped))
+    if partial:
+        print("Неполные расписания: " + ", ".join(sorted(partial)))
 
 if __name__ == "__main__":
     try:
